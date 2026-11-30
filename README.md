@@ -1,54 +1,67 @@
-# alainndaye
-Practical web application penetration testing, vulnerability research, security assessments, and technical reports.
-Junior Web Application Penetration Tester Portfolio
+\
+# Alain Ndaye — Portfolio
 
-Welcome to my cybersecurity portfolio.
+A responsive personal portfolio presenting my work in offensive security, web application security, vulnerability assessment, and software development.
 
-This repository showcases my practical work in authorized web application security assessments, vulnerability identification and verification, HTTP traffic analysis, and technical security reporting.
+## Contents
 
-My focus is on understanding web application vulnerabilities, assessing their security impact, and providing practical remediation recommendations based on OWASP standards.
+- `index.htm` — complete portfolio website (HTML, CSS and small JavaScript menu interaction).
+- Sections: Home, About, Technical Skills, Projects, Assessment Methodology, Professional Development, Contact.
 
-Technical Stack & Tools
-Reconnaissance & Enumeration: Nmap, FFUF, Gobuster, cURL, Browser Developer Tools
-Proxy & Dynamic Testing: Burp Suite Community Edition, OWASP ZAP
-Automation & Scanning: Nuclei, Python, Bash, AlanScan
-Environments & Protocols: Linux, REST APIs, HTTP/HTTPS, Docker, Intentionally Vulnerable Labs
-Featured Security Assessment Projects
-Project	Target / Scope	Vulnerabilities Investigated	Severity
-E-Commerce Web Application Assessment	Intentionally Vulnerable E-Commerce Lab	SQL Injection, IDOR, Broken Access Control	High – Critical
-Custom Vulnerability Scanner – AlanScan	Authorized Lab Applications	SQL Injection Detection	Pending Verification
-API Security & JWT Assessment	REST API Lab Environment	JWT Security, BOLA	Medium – High
+## Featured projects
 
-Severity classifications represent verified findings only. Update project statuses and severity ratings based on actual assessment evidence.
+| Project | Description | Repository |
+|---|---|---|
+| AlanScan v4.0.0 | Multi-agent AI vulnerability scanner and security response platform | [AlanScan-v4](https://github.com/ndayealain123/AlanScan-v4) |
+| AlanScan v3.1.0 | Modular web/network vulnerability scanner with evidence validation, CVSS v3.1 and reports | [AlanScan](https://github.com/ndayealain123/AlanScan) |
+| Alanresto | Django online restaurant management system | [Alanresto](https://github.com/ndayealain123/Alanresto) |
+| FoodClick | Java/JSP food-ordering application using JDBC and MySQL | [FoodClick](https://github.com/ndayealain123/FoodClick) |
 
-Testing Methodology
+## Run locally
 
-All assessments follow a structured and ethical testing methodology:
+No build tools or package installation are required.
 
-Reconnaissance & Mapping: Identify application endpoints, parameters, technologies, and accessible resources.
-Traffic Analysis: Analyze HTTP requests and responses using Burp Suite and browser developer tools.
-Vulnerability Assessment: Investigate potential security weaknesses using manual and automated testing.
-Manual Verification: Validate findings and eliminate false positives.
-Impact Analysis: Evaluate the technical and business impact of confirmed vulnerabilities.
-Reporting & Remediation: Document findings, evidence, severity, and actionable remediation recommendations.
-Portfolio Documentation
+1. Clone or download this repository.
+2. Open `index.htm` in a browser.
 
-Each project includes:
+Optional: run a local static server from the project folder:
 
-Assessment objectives and scope.
-Testing methodology.
-Tools and technologies.
-Technical findings.
-Sanitized evidence and screenshots.
-Vulnerability impact.
-Remediation recommendations.
-Lessons learned.
-Ethical Testing Disclaimer
+```bash
+python -m http.server 8000
+```
 
-All testing documented in this portfolio is conducted within authorized, isolated laboratory environments, such as OWASP Juice Shop, DVWA, and custom local containers, or on systems where explicit permission has been granted.
+Then visit `http://localhost:8000`.
 
-No unauthorized access, destructive testing, or disclosure of confidential information is intended.
+## Publish with GitHub Pages
 
-Portfolio: Junior Web Application Penetration Tester
-GitHub: Your GitHub Profile
-LinkedIn: Your LinkedIn Profile
+1. Push `index.htm` and this `README.md` to the root of your GitHub repository.
+2. Open the repository on GitHub.
+3. Go to **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select your publishing branch (usually `main`) and folder `/ (root)`.
+6. Save and wait for GitHub Pages to publish the site.
+
+The published URL will be shown in the repository's Pages settings.
+
+## Personalise before publishing
+
+Review the following items before making the site public:
+
+- Add a professional email address and LinkedIn profile if you want them displayed.
+- Confirm every repository URL and project description.
+- Add public, sanitised security assessment write-ups when they are ready.
+- Add certifications only after they have been earned.
+- Replace or remove any statement that no longer reflects your current skills or project status.
+
+## Accuracy and responsible testing
+
+Project descriptions are based on the project information supplied for this portfolio. Keep feature claims aligned with the code and current project documentation. Security testing must be limited to systems you own, intentionally vulnerable labs, or systems for which you have explicit authorisation.
+
+## Technologies
+
+HTML5 · CSS3 · JavaScript · Google Fonts
+
+## Author
+
+**Alain Ndaye**  
+GitHub: [@ndayealain123](https://github.com/ndayealain123)
