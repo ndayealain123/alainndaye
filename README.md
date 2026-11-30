@@ -1,5 +1,5 @@
 \
-# Alain Ndaye — Portfolio
+# Alain NDAYE — Portfolio
 
 A responsive personal portfolio presenting my work in offensive security, web application security, vulnerability assessment, and software development.
 
