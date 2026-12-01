@@ -67,7 +67,7 @@
       outline-offset: 3px;
     }
 
-    img {
+    img, svg {
       max-width: 100%;
       display: block;
     }
@@ -98,7 +98,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 17, 31, 0.9);
+      background: rgba(8, 17, 31, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -140,7 +140,8 @@
       position: relative;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--text);
     }
 
@@ -173,13 +174,13 @@
 
     /* Hero Section */
     .hero {
-      padding: 92px 0 84px;
+      padding: 96px 0 84px;
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(310px, 0.85fr);
       gap: 48px;
       align-items: center;
     }
@@ -299,41 +300,34 @@
     }
 
     .avatar-wrap {
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       flex-shrink: 0;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, var(--cyan), var(--green));
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
     }
 
-    .avatar-img {
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0b1729;
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-    }
-
-    .avatar-fallback {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      color: var(--cyan);
-      font-size: 1.55rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
     }
 
     .profile-title h2 {
       margin: 0 0 4px;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 800;
     }
 
@@ -558,40 +552,58 @@
     .project-card > p {
       color: var(--muted);
       margin: 0 0 16px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .project-card ul {
       color: var(--muted);
       padding-left: 18px;
       margin: 0 0 18px;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
     }
 
     .project-card li {
       margin-bottom: 6px;
     }
 
+    /* Expandable Docs Accordion for AlanScan v3 */
     .project-details {
-      margin: 0 0 18px;
-      padding: 12px 14px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
       border-radius: 12px;
       background: rgba(8, 17, 31, 0.55);
-      border: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
+      padding: 10px 14px;
     }
 
     .project-details summary {
       cursor: pointer;
       color: var(--cyan);
       font-weight: 700;
-      user-select: none;
+      font-size: 0.9rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .project-details summary::before {
+      content: "▸";
+      font-size: 0.85rem;
+      transition: transform 0.2s ease;
+    }
+
+    .project-details[open] summary::before {
+      transform: rotate(90deg);
     }
 
     .project-details p {
       margin: 10px 0 0;
-      line-height: 1.55;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     .tags {
@@ -604,7 +616,7 @@
     }
 
     .tag {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #ccebfb;
       background: rgba(56, 189, 248, 0.1);
@@ -832,7 +844,7 @@
 
   <header>
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Alain Ndaye homepage">ALAIN <span>NDAYE</span></a>
+      <a class="brand" href="#home" aria-label="Alain NDAYE homepage">ALAIN <span>NDAYE</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="primary-navigation">
@@ -856,7 +868,7 @@
           <div class="eyebrow">Cybersecurity · Software Development · Research</div>
           <h1>Building technology.<br><span>Securing digital systems.</span></h1>
           <p class="hero-lead">
-            I am Alain Ndaye, an Information Technology graduate focused on cybersecurity
+            I am Alain NDAYE, an Information Technology graduate focused on cybersecurity
             and software development. I enjoy building practical applications, exploring
             web and network security, and developing tools that help make digital systems safer.
           </p>
@@ -869,14 +881,49 @@
         <aside class="profile-panel" aria-label="Professional profile">
           <div class="profile-header">
             <div class="avatar-wrap">
-              <!-- IMPORTANT: Put your image in the same folder as index.html and name it profile.jpg (or update src below) -->
-              <img
-                id="profile-photo"
-                class="avatar-img"
-                src="./profile.jpg"
-                alt="Alain Ndaye"
-              >
-              <div id="avatar-fallback" class="avatar-fallback" style="display:none;" aria-hidden="true">AN</div>
+              <div class="avatar-inner">
+                <!--
+                  TO USE YOUR REAL PHOTO:
+                  1. Upload your photo to your GitHub repo (e.g. alainndaye/images/alain.jpg)
+                  2. Uncomment the <img> tag below and set src="images/alain.jpg" (matching exact folder & filename)
+                -->
+                <!-- <img src="images/alain.jpg" alt="Alain Ndaye" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"> -->
+
+                <!-- Built-in Professional Executive Avatar (Always renders cleanly with zero broken image issues) -->
+                <svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="Alain Ndaye professional avatar">
+                  <defs>
+                    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0f2542"/>
+                      <stop offset="100%" stop-color="#071120"/>
+                    </linearGradient>
+                    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#1e3a5f"/>
+                      <stop offset="100%" stop-color="#0f213a"/>
+                    </linearGradient>
+                    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#38bdf8"/>
+                      <stop offset="100%" stop-color="#4ade80"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#bgGrad)"/>
+                  <!-- Subtle cyber grid ring -->
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="1" stroke-dasharray="4 3"/>
+                  <!-- Shoulders / Suit -->
+                  <path d="M22 118 C24 92, 40 84, 60 84 C80 84, 96 92, 98 118 Z" fill="url(#suitGrad)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/>
+                  <!-- Shirt Collar & Tie -->
+                  <polygon points="52,84 60,104 68,84" fill="#e8f0fa"/>
+                  <polygon points="58,88 62,88 61,106 59,106" fill="url(#accentGrad)"/>
+                  <!-- Neck -->
+                  <rect x="53" y="70" width="14" height="16" rx="6" fill="#6b442a"/>
+                  <!-- Head -->
+                  <ellipse cx="60" cy="52" rx="18" ry="22" fill="#7c5032"/>
+                  <!-- Hair -->
+                  <path d="M42 48 C42 32, 78 32, 78 48 C78 38, 70 34, 60 34 C50 34, 42 38, 42 48 Z" fill="#131924"/>
+                  <!-- Monogram Badge Bottom Right -->
+                  <circle cx="92" cy="92" r="14" fill="#08111f" stroke="url(#accentGrad)" stroke-width="1.5"/>
+                  <text x="92" y="96" text-anchor="middle" fill="#eef5fc" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">AN</text>
+                </svg>
+              </div>
             </div>
             <div class="profile-title">
               <h2>Alain Ndaye</h2>
@@ -996,11 +1043,11 @@
           <p>A selection of cybersecurity and software development projects. Open each repository for its source code and project documentation.</p>
         </div>
         <div class="projects-grid">
-          <!-- Card 1: AlanScan -->
+          <!-- Project 1: AlanScan -->
           <article class="project-card">
             <div class="project-top">
               <span class="project-type">Cybersecurity tool</span>
-              <span class="project-version">v4.0.0 described</span>
+              <span class="project-version">v4.0.0</span>
             </div>
             <h3>AlanScan</h3>
             <p>
@@ -1023,7 +1070,7 @@
             <p class="project-note">Use only on systems you own or are explicitly authorised to assess. Capabilities should be understood from the repository's current release and documentation.</p>
           </article>
 
-          <!-- Card 2: AlanScan v3 -->
+          <!-- Project 2: AlanScan v3 -->
           <article class="project-card">
             <div class="project-top">
               <span class="project-type">Cybersecurity tool</span>
@@ -1034,8 +1081,7 @@
               A hybrid, modular vulnerability scanner for web applications and network hosts.
               It combines deterministic detection modules, evidence validation, CVSS v3.1 scoring,
               optional AI-assisted narrative analysis, and multi-format reporting (HTML dashboard,
-              print-ready PDF, JSON). It is designed for authorised security assessments,
-              coursework, and research prototypes that require auditable, reproducible findings.
+              print-ready PDF, JSON) for authorised security assessments and coursework.
             </p>
             <ul>
               <li>Web, API, authentication, and access-control checks, plus network scanning.</li>
@@ -1046,7 +1092,9 @@
             <details class="project-details">
               <summary>Full v3.1.0 documentation</summary>
               <p>
-                Includes modular CLI execution, configurable scan profiles, deterministic payload verification to minimize false positives, severity calculation via CVSS v3.1 vectors, and structured export pipelines for technical and executive reporting.
+                Built with a modular plugin pipeline supporting configurable scan profiles,
+                safe verification checks, CVSS v3.1 vector generation, and structured JSON/HTML/PDF
+                exports. Designed strictly for authorised labs, CTFs, and permitted security audits.
               </p>
             </details>
             <div class="tags">
@@ -1060,7 +1108,7 @@
             <p class="project-note">Use only on systems you own or are explicitly authorised to assess.</p>
           </article>
 
-          <!-- Card 3: Alanresto -->
+          <!-- Project 3: Alanresto -->
           <article class="project-card">
             <div class="project-top">
               <span class="project-type">Web application</span>
@@ -1088,7 +1136,7 @@
             <a class="project-link" href="https://github.com/ndayealain123/Alanresto" target="_blank" rel="noopener noreferrer">View Alanresto on GitHub ↗</a>
           </article>
 
-          <!-- Card 4: FoodClick -->
+          <!-- Project 4: FoodClick -->
           <article class="project-card">
             <div class="project-top">
               <span class="project-type">Java web application</span>
@@ -1111,6 +1159,25 @@
               <span class="tag">MySQL</span>
             </div>
             <a class="project-link" href="https://github.com/ndayealain123/FoodClick" target="_blank" rel="noopener noreferrer">View FoodClick on GitHub ↗</a>
+          </article>
+
+          <!-- Project 5: Additional Projects -->
+          <article class="project-card" style="grid-column: 1 / -1;">
+            <div class="project-top">
+              <span class="project-type">More work</span>
+              <span class="project-version">GitHub</span>
+            </div>
+            <h3>Additional projects &amp; experiments</h3>
+            <p>
+              Explore my GitHub profile for other repositories, source-code experiments,
+              learning exercises, and future project updates.
+            </p>
+            <div class="tags">
+              <span class="tag">Software Development</span>
+              <span class="tag">Research</span>
+              <span class="tag">Learning</span>
+            </div>
+            <a class="project-link" href="https://github.com/ndayealain123" target="_blank" rel="noopener noreferrer">Explore all repositories ↗</a>
           </article>
         </div>
       </div>
@@ -1236,32 +1303,6 @@
         navigation.classList.remove("open");
         menuButton.setAttribute("aria-expanded", "false");
       });
-    });
-
-    // Try common image paths automatically if profile.jpg is named differently in your repo
-    const profileImg = document.getElementById("profile-photo");
-    const fallbackBadge = document.getElementById("avatar-fallback");
-    const candidatePaths = [
-      "./profile.png",
-      "./profile.jpeg",
-      "./photo.jpg",
-      "./photo.png",
-      "./avatar.jpg",
-      "./avatar.png",
-      "./assets/profile.jpg",
-      "./assets/profile.png",
-      "./images/profile.jpg",
-      "./images/profile.png"
-    ];
-    let pathIndex = 0;
-
-    profileImg.addEventListener("error", () => {
-      if (pathIndex < candidatePaths.length) {
-        profileImg.src = candidatePaths[pathIndex++];
-      } else {
-        profileImg.style.display = "none";
-        fallbackBadge.style.display = "grid";
-      }
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
