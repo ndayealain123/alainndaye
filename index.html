@@ -122,6 +122,30 @@
   border-radius: 50%;
   z-index: 1;
 }
+    /* Profile facts */
+.profile-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-facts .fact {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.profile-facts .fact strong {
+    font-weight: 600;
+}
+
+.profile-facts .fact span {
+    display: inline;
+}
+    section {
+    padding: 78px 0;
+}
     section { padding: 78px 0; }
     .section-heading { max-width: 720px; margin-bottom: 34px; }
     .section-kicker { color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
@@ -270,11 +294,23 @@
           </div>
           <h2>Alain NDAYE</h2>
           <p>Cybersecurity & Software Development</p>
+          
           <div class="profile-facts">
-            <div class="fact"><strong>Education</strong><span>MSc Information Technology</span></div>
-            <div class="fact"><strong>Interests</strong><span>Application Security · Secure Software</span></div>
-            <div class="fact"><strong>Based in</strong><span>Burundi</span></div>
-          </div>
+    <div class="fact">
+        <strong>Education:</strong>
+        <span>MSc Information Technology</span>
+    </div>
+
+    <div class="fact">
+        <strong>Interests:</strong>
+        <span>Application Security · Secure Software</span>
+    </div>
+
+    <div class="fact">
+        <strong>Based in</strong>
+        <span>Burundi</span>
+    </div>
+</div>
         </aside>
       </div>
     </section>
