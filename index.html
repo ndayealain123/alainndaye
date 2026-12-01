@@ -107,6 +107,11 @@
   overflow: hidden;
 }
 
+.profile-mark span {
+  position: relative;
+  z-index: 0;
+}
+
 .profile-mark img {
   position: absolute;
   inset: 0;
@@ -259,9 +264,9 @@
         <aside class="profile-panel" aria-label="Professional profile">
           <div class="profile-mark">
             <span aria-hidden="true">AN</span>
-            <!-- PROFILE PHOTO: save your picture as "profile.jpg" in the same folder as index.html.
+            <!-- PROFILE PHOTO: save your picture as "Alainprof.JPG" in the same folder as index.html.
                  If the file is missing, the "AN" initials are shown instead. -->
-            <img src="Alainprof.jpg" alt="Photo of Alain NDAYE" onerror="this.remove()">
+            <img src="Alainprof.JPG" alt="Photo of Alain NDAYE" onerror="this.remove()">
           </div>
           <h2>Alain NDAYE</h2>
           <p>Cybersecurity & Software Development</p>
@@ -331,7 +336,7 @@
           <article class="skill-card">
             <div class="skill-icon" aria-hidden="true">⌘</div>
             <h3>Security Tools</h3>
-            <p>Burp Suite, OWASP ZAP, Nmap, Nuclei, FFUF, Gobuster and browser developer tools.</p>
+            <p>Burp Suite, OWASP ZAP, Nmap, Nuclei, Wireshark, Gobuster and browser developer tools.</p>
           </article>
           <article class="skill-card">
             <div class="skill-icon" aria-hidden="true">{ }</div>
