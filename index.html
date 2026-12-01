@@ -91,82 +91,56 @@
       background: linear-gradient(145deg, rgba(20,36,58,.96), rgba(13,25,42,.92)); box-shadow: var(--shadow);
     }
     
+/* Professional Profile Design */
 .profile-card {
-    background: linear-gradient(
-        145deg,
-        rgba(16, 29, 48, .96),
-        rgba(13, 25, 42, .96)
-    );
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 32px 28px;
-    text-align: center;
-    max-width: 420px;
-    margin: 0 auto;
-}
-
-.profile-card .profile-mark {
-    margin: 0 auto 18px;
+    width: 100%;
+    margin-top: 22px;
+    text-align: left;
 }
 
 .profile-name {
-    font-size: 1.8rem;
-    margin: 0 0 8px;
+    font-size: 2rem;
+    font-weight: 850;
     color: #f1f5f9;
+    margin: 0 0 8px;
+    letter-spacing: -.035em;
 }
 
 .profile-role {
     color: var(--cyan);
+    font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 25px;
+    margin: 0 0 28px;
 }
 
 .profile-facts {
-    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 20px;
     border-top: 1px solid var(--border);
 }
 
 .profile-facts .fact {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.profile-facts .fact:last-child {
-    border-bottom: none;
+    gap: 7px;
 }
 
 .profile-facts .fact strong {
     color: var(--cyan);
-    font-size: .85rem;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .13em;
 }
 
 .profile-facts .fact span {
-    color: #e2e8f0;
-    font-size: .95rem;
-}
-.fact {
-    border-top: 1px solid var(--border);
-    padding-top: 11px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px;
-}
-
-.fact strong {
-    display: inline;
-    font-size: .85rem;
-    color: var(--muted);
-    font-weight: 700;
-}
-
-.fact span {
-    color: var(--text);
+    color: #f1f5f9;
+    font-size: 1rem;
     font-weight: 650;
+    line-height: 1.5;
 }
+    
     section { padding: 78px 0; }
     .section-heading { max-width: 720px; margin-bottom: 34px; }
     .section-kicker { color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
@@ -307,36 +281,47 @@
           </div>
         </div>
         <aside class="profile-panel" aria-label="Professional profile">
-<div class="profile-card">
+
+    <!-- Profile Photo -->
     <div class="profile-mark">
-        <img src="YOUR_EXISTING_IMAGE_PATH" alt="Alain NDAYE">
+        <span aria-hidden="true">AN</span>
+        <img
+            src="./Alainprof.jpg"
+            alt="Photo of Alain NDAYE"
+            onerror="this.style.display='none'"
+        >
     </div>
 
-    <h2 class="profile-name">Alain NDAYE</h2>
+    <!-- Professional Identity -->
+    <div class="profile-card">
 
-    <p class="profile-role">
-        Cybersecurity &amp; Software Development
-    </p>
+        <h2 class="profile-name">Alain NDAYE</h2>
 
-    <div class="profile-facts">
-        <div class="fact">
-            <strong>Education</strong>
-            <span>MSc Information Technology</span>
-        </div>
+        <p class="profile-role">
+            Cybersecurity &amp; Software Development
+        </p>
 
-        <div class="fact">
-            <strong>Interests</strong>
-            <span>Application Security · Secure Software</span>
-        </div>
+        <div class="profile-facts">
 
-        <div class="fact">
-            <strong>Based in</strong>
-            <span>Burundi</span>
+            <div class="fact">
+                <strong>EDUCATION</strong>
+                <span>MSc Information Technology</span>
+            </div>
+
+            <div class="fact">
+                <strong>INTERESTS</strong>
+                <span>Application Security · Secure Software</span>
+            </div>
+
+            <div class="fact">
+                <strong>LOCATION</strong>
+                <span>Burundi</span>
+            </div>
+
         </div>
     </div>
-</div>
+
 </aside>
-
     <section id="about">
       <div class="container">
         <div class="section-heading">
