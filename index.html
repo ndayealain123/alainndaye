@@ -90,18 +90,33 @@
       padding: 28px; border: 1px solid var(--border); border-radius: 24px;
       background: linear-gradient(145deg, rgba(20,36,58,.96), rgba(13,25,42,.92)); box-shadow: var(--shadow);
     }
-    .profile-mark {
-      width: 76px; height: 76px; display: grid; place-items: center; border-radius: 22px;
-      color: var(--cyan); font-size: 1.65rem; font-weight: 900;
-      background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.32); margin-bottom: 22px;
-    }
-    .profile-panel h2 { margin: 0 0 5px; font-size: 1.25rem; }
-    .profile-panel > p { color: var(--muted); margin: 0 0 20px; }
-    .profile-facts { display: grid; gap: 12px; }
-    .fact { border-top: 1px solid var(--border); padding-top: 11px; }
-    .fact strong { display: block; font-size: .8rem; color: var(--muted); font-weight: 700; }
-    .fact span { color: var(--text); font-weight: 650; }
+    
+.profile-mark {
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--cyan);
+  font-size: 1.65rem;
+  font-weight: 900;
+  background: rgba(56,189,248,.1);
+  border: 2px solid rgba(56,189,248,.5);
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
 
+.profile-mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  z-index: 1;
+}
     section { padding: 78px 0; }
     .section-heading { max-width: 720px; margin-bottom: 34px; }
     .section-kicker { color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
@@ -139,6 +154,23 @@
     .tag { font-size: .77rem; color: #c9e9fa; background: rgba(56,189,248,.09); border: 1px solid rgba(56,189,248,.2); padding: 4px 9px; border-radius: 999px; }
     .project-link { font-weight: 800; }
     .project-note { font-size: .83rem !important; color: var(--muted) !important; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px !important; }
+
+    /* AlanScan v3.1.0 expandable documentation */
+    .projects-grid:has(.project-details[open]) > .project-card { align-self: start; }
+    .project-details { margin: 0 0 18px; border-top: 1px solid var(--border); padding-top: 12px; min-width: 0; overflow-wrap: anywhere; }
+    .project-details summary { cursor: pointer; color: var(--cyan); font-weight: 800; }
+    .project-details summary:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .project-details h4 { margin: 20px 0 8px; font-size: 1rem; }
+    .project-details h5 { margin: 14px 0 6px; font-size: .9rem; }
+    .project-details p, .project-details li { font-size: .9rem; }
+    .project-details ul, .project-details ol { color: var(--muted); padding-left: 19px; margin: 0 0 14px; }
+    .project-details li strong { color: var(--text); }
+    .project-details pre {
+      margin: 0 0 14px; padding: 12px 14px; overflow-x: auto; max-width: 100%;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      font-size: .78rem; line-height: 1.55; color: var(--text); overflow-wrap: normal;
+    }
+    .project-details code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 
     .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .research-card { padding: 24px; }
@@ -192,7 +224,7 @@
 
   <header>
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Alain Ndaye homepage">ALAIN <span>NDAYE</span></a>
+      <a class="brand" href="#home" aria-label="Alain NDAYE homepage">ALAIN <span>NDAYE</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="primary-navigation">
@@ -215,7 +247,7 @@
           <div class="eyebrow">Cybersecurity · Software Development · Research</div>
           <h1>Building technology.<br><span>Securing digital systems.</span></h1>
           <p class="hero-lead">
-            I am Alain Ndaye, an Information Technology graduate focused on cybersecurity
+            I am Alain NDAYE, an Information Technology graduate focused on cybersecurity
             and software development. I enjoy building practical applications, exploring
             web and network security, and developing tools that help make digital systems safer.
           </p>
@@ -225,8 +257,13 @@
           </div>
         </div>
         <aside class="profile-panel" aria-label="Professional profile">
-          <div class="profile-mark" aria-hidden="true">AN</div>
-          <h2>Alain Ndaye</h2>
+          <div class="profile-mark">
+            <span aria-hidden="true">AN</span>
+            <!-- PROFILE PHOTO: save your picture as "profile.jpg" in the same folder as index.html.
+                 If the file is missing, the "AN" initials are shown instead. -->
+            <img src="Alainprof.jpg" alt="Photo of Alain NDAYE" onerror="this.remove()">
+          </div>
+          <h2>Alain NDAYE</h2>
           <p>Cybersecurity & Software Development</p>
           <div class="profile-facts">
             <div class="fact"><strong>Education</strong><span>MSc Information Technology</span></div>
@@ -269,7 +306,7 @@
               <strong>Bachelor's Degree in Computer Science</strong>
               <span>Summit International Institute, Burundi</span>
             </div>
-              <div class="education-item">
+            <div class="education-item">
               <strong>High School diploma in Information Technology</strong>
               <span>Ecole Secondaire Technique de Rumonge, Burundi</span>
             </div>
@@ -344,6 +381,178 @@
             <div class="tags"><span class="tag">Python</span><span class="tag">Cybersecurity</span><span class="tag">AI-assisted</span><span class="tag">Vulnerability Assessment</span></div>
             <a class="project-link" href="https://github.com/ndayealain123/AlanScan" target="_blank" rel="noopener noreferrer">View AlanScan on GitHub ↗</a>
             <p class="project-note">Use only on systems you own or are explicitly authorised to assess. Capabilities should be understood from the repository's current release and documentation.</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top"><span class="project-type">Cybersecurity tool</span><span class="project-version">v3.1.0</span></div>
+            <h3>AlanScan v3</h3>
+            <p>
+              A hybrid, modular vulnerability scanner for web applications and network hosts. It combines
+              deterministic detection modules, evidence validation, CVSS v3.1 scoring, optional AI-assisted
+              narrative analysis, and multi-format reporting (HTML dashboard, print-ready PDF, JSON).
+              It is designed for authorised security assessments, coursework, and research prototypes that
+              require reproducible methodology and professional deliverables.
+            </p>
+            <ul>
+              <li>Web, API, authentication and access-control checks, plus network scanning.</li>
+              <li>New in v3.1.0: Open Redirect, HTTP Method Tampering and Security Headers Plus modules.</li>
+              <li>Evidence validation, CVSS v3.1 scoring and vulnerability chaining.</li>
+              <li>Interactive HTML, PDF and JSON reports with optional AI narrative.</li>
+            </ul>
+
+            <details class="project-details">
+              <summary>Full v3.1.0 documentation</summary>
+
+              <h4>What's New in v3.1.0</h4>
+              <ul>
+                <li><strong>New Modules:</strong> Open Redirect scanner (open_redirect.py)</li>
+                <li><strong>New Modules:</strong> HTTP Method Tampering (method_tampering.py) — TRACE/XST, method override</li>
+                <li><strong>New Modules:</strong> Enhanced Security Headers Plus (security_headers_plus.py) — COEP/COOP/CORP, Cache-Control</li>
+                <li><strong>Attack Chains:</strong> 4 new chain rules: Open Redirect+API, IDOR+WeakAuth, Enumeration+RateLimit, SQLi+HTTP</li>
+                <li><strong>config.py:</strong> OPEN_REDIRECT_PAYLOADS, IDOR_SENSITIVE_PARAMS, COMPLIANCE_FRAMEWORKS, MITRE_ATTACK_MAPPING</li>
+                <li><strong>Reports HTML:</strong> Compliance matrix, MITRE ATT&amp;CK table, Remediation Timeline, Methodology section</li>
+                <li><strong>Reports PDF:</strong> Compliance page, MITRE page, Methodology appendix</li>
+                <li><strong>Reports JSON:</strong> compliance_summary block per framework with requirement IDs</li>
+                <li><strong>AI Analyst:</strong> Open Redirect and Method Tampering analysis blocks added</li>
+                <li><strong>AI Model:</strong> Confirmed claude-sonnet-4-20250514</li>
+                <li><strong>Bug Fix:</strong> Duplicate VERSION declaration in config.py removed</li>
+                <li><strong>Bug Fix:</strong> chainer.py severity label colour (CRITICAL=RED, HIGH=YELLOW)</li>
+              </ul>
+
+              <h4>Features at a glance</h4>
+              <ul>
+                <li><strong>Web:</strong> SQLi (error / boolean / time), XSS (reflected + static DOM sink hints), CSRF, SSRF, CMDi, XXE, LFI, headers, cookies, SSL/TLS, directory discovery, WAF detection</li>
+                <li><strong>API:</strong> Swagger/OpenAPI exposure (consolidated finding + supporting assets), GraphQL introspection</li>
+                <li><strong>Auth:</strong> Default / weak credential checks, username-enumeration heuristics, optional --credentials for authenticated re-scan</li>
+                <li><strong>Access control:</strong> IDOR heuristics (session-aware when login succeeds)</li>
+                <li><strong>Quality:</strong> Evidence validator (confidence, deduplication), PoC / steps / impact enrichment, HTTP response capture for SQLi/CMDi, PDF includes response excerpts</li>
+                <li><strong>Risk:</strong> CVSS v3.1 vectors from metadata + base score calculation, severity normalisation, vulnerability chaining</li>
+                <li><strong>Reporting:</strong> Interactive HTML, PDF, JSON (validation stats, timings, cipher appendix where applicable)</li>
+                <li><strong>AI:</strong> Optional executive summary, top priorities (deduplicated by type + base URL), remediation narrative (Anthropic API)</li>
+              </ul>
+
+              <h4>Architecture</h4>
+              <p>High-level pipeline for a web scan:</p>
+              <ol>
+                <li><strong>Crawl</strong> — Same-origin URL discovery and parameter harvesting.</li>
+                <li><strong>Authentication audit</strong> — Login form discovery; default-cred attempts; enumeration probes; optional user-supplied credentials; established session forwarded to selected modules.</li>
+                <li><strong>Recon &amp; controls</strong> — WAF, headers, SSL/TLS, cookies, directories, API checks.</li>
+                <li><strong>Vulnerability modules</strong> — Parallel testing across URLs (with WAF bypass payload sets when a WAF is detected).</li>
+                <li><strong>Chaining</strong> — Multi-finding attack paths for prioritisation.</li>
+                <li><strong>Evidence validation</strong> — Confidence scoring, false-positive reduction, duplicate folding.</li>
+                <li><strong>CVSS scoring</strong> — Vector-based base score and consistent severity bands.</li>
+                <li><strong>Report enrichment</strong> — Deterministic PoC, steps, and impact text per finding class.</li>
+                <li><strong>Evidence collection</strong> — Optional replay for SQLi/CMDi/CSRF to attach HTTP bodies and raw transcripts.</li>
+                <li><strong>AI analysis (optional)</strong> — Target-specific narrative blocks.</li>
+                <li><strong>Export</strong> — HTML + PDF + JSON under output/.</li>
+              </ol>
+              <p>Network scans follow a shorter path: port scan → banners → CVE correlation → validation → scoring → reports.</p>
+
+<pre><code>AlanScan/
+├── AlanScan.py                 # CLI
+├── config.py                   # Payloads, signatures, OWASP/CVSS metadata
+├── requirements.txt
+├── scanner/
+│   ├── controller.py           # Orchestration
+│   ├── evidence_validator.py
+│   ├── evidence_collector.py
+│   ├── scoring_engine.py
+│   ├── cvss31.py
+│   ├── report_enricher.py
+│   ├── chainer.py
+│   ├── ai_analyst.py
+│   ├── web/
+│   │   ├── base.py             # Shared HTTP session
+│   │   ├── auth_audit.py       # Credentials + enumeration + session
+│   │   ├── crawler.py
+│   │   ├── api_security.py     # Swagger consolidation + GraphQL
+│   │   ├── sqli.py, xss.py, csrf.py, ssrf.py, cmdi.py, xxe.py, lfi.py
+│   │   ├── headers.py, cookies.py, ssl_tls.py, directories.py, waf.py
+│   │   ├── idor.py, rate_limit.py
+│   └── network/
+│       ├── portscan.py, banner.py, cve.py
+└── reports/
+    ├── html_reporter.py
+    ├── pdf_reporter.py
+    └── reporter.py</code></pre>
+
+              <h4>Installation</h4>
+              <p>Python 3.10+ recommended (modern type hints throughout).</p>
+<pre><code>pip install -r requirements.txt</code></pre>
+              <p>Dependencies include requests, beautifulsoup4, colorama, lxml, urllib3, reportlab, and chardet.</p>
+
+              <h4>Usage</h4>
+              <h5>Web scan (default full coverage)</h5>
+<pre><code>python AlanScan.py -u https://target.example</code></pre>
+              <p>The default profile enables all web modules when no profile flag is given (see --list-profiles).</p>
+              <h5>Authenticated assessment</h5>
+              <p>After crawl, the tool attempts login where forms exist, tries a small default-credential set, and can use your pair for a real session. Cookies are propagated into SQLi, XSS, CMDi, and IDOR workers so authenticated-only issues are more likely to surface.</p>
+<pre><code>python AlanScan.py -u https://target.example --web-scan --credentials admin:admin</code></pre>
+              <h5>Tuning</h5>
+<pre><code>python AlanScan.py -u https://target.example -d 5 -t 20 --timeout 8 --output-dir reports</code></pre>
+              <h5>Intercepting proxy (Burp / ZAP)</h5>
+<pre><code>python AlanScan.py -u https://target.example --proxy http://127.0.0.1:8080</code></pre>
+              <p>Ensure intercept is off for long scans, or the crawler will stall.</p>
+              <h5>Network scan</h5>
+<pre><code>python AlanScan.py -ip 192.168.1.100 --network-scan</code></pre>
+              <h5>Scan profiles</h5>
+              <ul>
+                <li>--full-scan — All web modules (and ports when included in profile).</li>
+                <li>--quick-scan, --web-scan, --stealth-scan, --injection-scan, --owasp-scan, --fast-scan</li>
+                <li>--network-scan — Host-only.</li>
+              </ul>
+              <p>Combine profiles with additive flags, e.g. --quick-scan --cmdi.</p>
+<pre><code>python AlanScan.py --list-profiles</code></pre>
+              <h5>AI narrative (optional)</h5>
+              <p>Set an API key once; the CLI enables AI by default unless --no-ai is passed.</p>
+<pre><code># Windows
+setx ANTHROPIC_API_KEY "sk-ant-api03-..."
+
+# Linux / macOS
+export ANTHROPIC_API_KEY="sk-ant-api03-..."</code></pre>
+
+              <h4>Reports and artefacts</h4>
+              <p>All outputs land in output/ (or --output-dir):</p>
+              <ul>
+                <li><strong>alanscan_*_*.html</strong> — Interactive dashboard: filters, finding cards, HTTP evidence panels for SQLi/CMDi/CSRF</li>
+                <li><strong>alanscan_*_*.pdf</strong> — Executive-style PDF: severity summary, chains, per-finding tables, HTTP excerpts for injection findings</li>
+                <li><strong>alanscan_*_*.json</strong> — Machine-readable: findings, scoring, validation summary, scan metrics, extra TLS/port metadata</li>
+              </ul>
+
+              <h4>Methodology notes (for academic / professional write-ups)</h4>
+              <ul>
+                <li><strong>Reproducibility</strong> — Fixed pipeline order; configuration centralised in config.py; version in tool banner.</li>
+                <li><strong>False-positive control</strong> — Validator uses module-specific rules (e.g. redirect-only directory hits penalised unless validated).</li>
+                <li><strong>Deduplication</strong> — URL/query normalisation and logical grouping (e.g. Swagger assets → single exposure finding).</li>
+                <li><strong>CVSS</strong> — Metadata carries CWE, OWASP mapping, and CVSS:3.1 vectors; base scores computed where vectors are valid.</li>
+                <li><strong>Ethics</strong> — Only targets you own or have written permission to test.</li>
+              </ul>
+
+              <h4>Limitations (honest scope for a masters report)</h4>
+              <ul>
+                <li>Automated scanners complement — they do not replace — manual expert testing.</li>
+                <li>Authenticated coverage depends on successful login and app-specific flows (MFA, CAPTCHA, SSO are out of scope).</li>
+                <li>IDOR results are heuristic; confirm with business context and authorisation models.</li>
+                <li>AI text is advisory; findings and evidence objects remain the source of truth.</li>
+              </ul>
+
+              <h4>Contributing / extending</h4>
+              <ul>
+                <li>Add payloads or signatures in config.py.</li>
+                <li>New modules: implement a scan() -&gt; list[dict] with keys type, url, parameter, payload, severity, evidence, then register in scanner/controller.py.</li>
+                <li>New finding types: add VULN_METADATA entries for consistent CVSS and report text.</li>
+              </ul>
+
+              <h4>License and ethics</h4>
+              <p>Use only on systems you are authorised to assess. Unauthorised scanning may violate computer misuse and privacy laws. AlanScan is provided for education and authorised security work.</p>
+
+              <h4>Acknowledgements</h4>
+              <p>OWASP, MITRE CWE, and NIST CVSS v3.1 specifications inform severity metadata and terminology. Optional AI analysis uses the Anthropic API when configured.</p>
+            </details>
+
+            <div class="tags"><span class="tag">Python</span><span class="tag">Cybersecurity</span><span class="tag">CVSS v3.1</span><span class="tag">AI-assisted</span><span class="tag">Reporting</span></div>
+            <a class="project-link" href="https://github.com/ndayealain123/AlanScan" target="_blank" rel="noopener noreferrer">View AlanScan v3.1.0 on GitHub ↗</a>
+            <p class="project-note">Use only on systems you own or are explicitly authorised to assess.</p>
           </article>
 
           <article class="project-card">
