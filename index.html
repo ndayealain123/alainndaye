@@ -1,75 +1,80 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Alain NDAYE — cybersecurity professional, software developer, and MSc Information Technology graduate. Explore security tools, software projects, and research interests.">
+
+  <meta name="description" content="Alain NDAYE — Cybersecurity, software development and research. Explore my professional profile, technical skills and projects.">
   <meta name="author" content="Alain NDAYE">
   <meta name="theme-color" content="#08111f">
+
   <meta property="og:title" content="Alain NDAYE | Cybersecurity & Software Development">
-  <meta property="og:description" content="Cybersecurity, software development, and research portfolio of Alain NDAYE">
+  <meta property="og:description" content="Professional portfolio of Alain NDAYE — Cybersecurity, Software Development and Research.">
   <meta property="og:type" content="website">
+
   <title>Alain NDAYE | Cybersecurity & Software Development</title>
+
   <style>
     :root {
       color-scheme: dark;
       --bg: #08111f;
-      --bg-elevated: #0d192b;
-      --surface: #112036;
-      --surface-2: #162944;
-      --border: rgba(148, 179, 214, 0.16);
-      --border-hover: rgba(56, 189, 248, 0.55);
+      --surface: #101e32;
+      --surface-light: #162944;
+      --border: rgba(148,179,214,.16);
       --text: #eef5fc;
       --muted: #9fb1c7;
       --cyan: #38bdf8;
       --green: #4ade80;
       --amber: #fbbf24;
-      --max-width: 1140px;
       --radius: 18px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+      --max-width: 1140px;
+      --shadow: 0 20px 50px rgba(0,0,0,.28);
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 88px;
+      scroll-padding-top: 90px;
     }
 
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
       background:
-        radial-gradient(ellipse 65% 45% at 12% 0%, rgba(56, 189, 248, 0.13), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 88% 12%, rgba(74, 222, 128, 0.08), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 10% 0%, rgba(56,189,248,.12), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 90% 10%, rgba(74,222,128,.07), transparent 65%),
         var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
     }
 
     a {
       color: var(--cyan);
       text-decoration: none;
-      transition: color 0.2s ease;
+      transition: .2s ease;
     }
 
     a:hover {
       color: #7dd3fc;
     }
 
-    a:focus-visible,
-    button:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid var(--green);
-      outline-offset: 3px;
-    }
-
-    img, svg {
+    img {
       max-width: 100%;
       display: block;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
     }
 
     .container {
@@ -81,24 +86,24 @@
       position: absolute;
       left: -9999px;
       top: 10px;
-      z-index: 1000;
       background: var(--green);
       color: #06101c;
-      font-weight: 700;
       padding: 10px 16px;
       border-radius: 8px;
+      z-index: 200;
     }
 
     .skip-link:focus {
-      left: 14px;
+      left: 12px;
     }
 
-    /* Navigation */
+    /* NAVIGATION */
+
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 17, 31, 0.88);
+      background: rgba(8,17,31,.94);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -108,14 +113,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
     .brand {
       color: var(--text);
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: .06em;
       white-space: nowrap;
     }
 
@@ -126,61 +131,43 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
       list-style: none;
-      margin: 0;
       padding: 0;
+      margin: 0;
     }
 
     .nav-links a {
       color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 6px 0;
-      position: relative;
+      font-size: .91rem;
+      font-weight: 650;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--text);
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background: var(--green);
-      transition: width 0.2s ease;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
+    .nav-links a:hover {
+      color: var(--green);
     }
 
     .menu-toggle {
       display: none;
-      border: 1px solid var(--border);
-      color: var(--text);
       background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 14px;
+      padding: 9px 15px;
       font: inherit;
-      font-weight: 600;
       cursor: pointer;
     }
 
-    /* Hero Section */
+    /* HERO */
+
     .hero {
-      padding: 96px 0 84px;
+      padding: 100px 0 85px;
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(310px, 0.85fr);
+      grid-template-columns: 1.4fr .85fr;
       gap: 48px;
       align-items: center;
     }
@@ -190,9 +177,9 @@
       align-items: center;
       gap: 10px;
       color: var(--green);
-      font-size: 0.8rem;
+      font-size: .8rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
 
@@ -201,15 +188,13 @@
       width: 28px;
       height: 2px;
       background: var(--green);
-      border-radius: 2px;
     }
 
     h1 {
       font-size: clamp(2.5rem, 5.2vw, 4.4rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      margin: 18px 0 20px;
-      font-weight: 850;
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      margin: 20px 0;
     }
 
     h1 span {
@@ -217,31 +202,30 @@
     }
 
     .hero-lead {
+      max-width: 650px;
       color: var(--muted);
-      font-size: clamp(1.02rem, 1.8vw, 1.15rem);
-      max-width: 640px;
-      margin: 0;
+      font-size: 1.08rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-top: 32px;
+      margin-top: 30px;
     }
 
     .button {
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-height: 48px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      padding: 12px 21px;
+      border-radius: 11px;
       border: 1px solid transparent;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      font-weight: 750;
+      font-size: .93rem;
+      transition: transform .2s, background .2s, border-color .2s;
     }
 
     .button:hover {
@@ -249,34 +233,33 @@
     }
 
     .button-primary {
-      color: #05111d;
       background: var(--green);
-      box-shadow: 0 8px 24px rgba(74, 222, 128, 0.22);
+      color: #06101c;
     }
 
     .button-primary:hover {
-      color: #05111d;
+      color: #06101c;
       background: #86efac;
     }
 
     .button-secondary {
       color: var(--text);
+      background: rgba(17,32,54,.8);
       border-color: var(--border);
-      background: rgba(17, 32, 54, 0.75);
     }
 
     .button-secondary:hover {
       border-color: var(--cyan);
       color: var(--cyan);
-      background: rgba(22, 41, 68, 0.9);
     }
 
-    /* Profile Card */
+    /* PROFILE */
+
     .profile-panel {
-      padding: 32px 28px;
+      padding: 30px 27px;
       border: 1px solid var(--border);
       border-radius: 24px;
-      background: linear-gradient(155deg, rgba(22, 41, 68, 0.95), rgba(11, 22, 38, 0.98));
+      background: linear-gradient(150deg, #162944, #0b1626);
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
@@ -296,17 +279,17 @@
       display: flex;
       align-items: center;
       gap: 18px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .avatar-wrap {
-      width: 82px;
-      height: 82px;
+      width: 92px;
+      height: 92px;
       flex-shrink: 0;
-      border-radius: 50%;
       padding: 3px;
+      border-radius: 50%;
       background: linear-gradient(135deg, var(--cyan), var(--green));
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 8px 22px rgba(56,189,248,.2);
     }
 
     .avatar-inner {
@@ -323,89 +306,154 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
+    }
+
+    .avatar-inner .fallback {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--cyan);
     }
 
     .profile-title h2 {
       margin: 0 0 4px;
-      font-size: 1.32rem;
-      font-weight: 800;
+      font-size: 1.35rem;
     }
 
     .profile-title p {
       margin: 0;
       color: var(--cyan);
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: .88rem;
+      font-weight: 650;
     }
 
     .profile-facts {
       display: grid;
-      gap: 14px;
+      gap: 0;
     }
 
     .fact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 5px;
+      padding: 12px 0;
       border-top: 1px solid var(--border);
-      padding-top: 13px;
     }
 
     .fact strong {
-      display: block;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--muted);
-      margin-bottom: 3px;
+      font-size: .88rem;
+      font-weight: 750;
+    }
+
+    .fact strong::after {
+      content: ":";
     }
 
     .fact span {
       color: var(--text);
+      font-size: .94rem;
       font-weight: 600;
-      font-size: 0.96rem;
     }
 
-    /* Sections */
+    /* GENERAL SECTIONS */
+
     section.content-section {
-      padding: 84px 0;
-      border-bottom: 1px solid rgba(148, 179, 214, 0.08);
+      padding: 82px 0;
+      border-bottom: 1px solid rgba(148,179,214,.09);
     }
 
     .section-heading {
-      max-width: 680px;
-      margin-bottom: 40px;
+      max-width: 700px;
+      margin-bottom: 38px;
     }
 
     .section-kicker {
       color: var(--green);
-      font-size: 0.78rem;
+      font-size: .78rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
 
     h2.section-title {
-      font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.6rem);
       line-height: 1.2;
-      letter-spacing: -0.025em;
-      margin: 8px 0 12px;
-      font-weight: 800;
+      letter-spacing: -.025em;
+      margin: 9px 0 13px;
     }
 
     .section-heading p {
       color: var(--muted);
       margin: 0;
-      font-size: 1.02rem;
     }
 
-    /* Card Base */
+    /* CARDS */
+
     .panel,
     .skill-card,
     .project-card,
     .method-card,
     .research-card {
-      background: linear-gradient(155deg, rgba(17, 32, 54, 0.94), rgba(11, 22, 38, 0.96));
+      background: linear-gradient(150deg, #112036, #0b1626);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .panel {
+      padding: 28px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .education-item {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 15px;
+    }
+
+    .education-item:last-child {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .education-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .education-item span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 25px;
+      transition: .2s ease;
     }
 
     .skill-card:hover,
@@ -413,101 +461,40 @@
     .research-card:hover,
     .method-card:hover {
       transform: translateY(-4px);
-      border-color: var(--border-hover);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .panel {
-      padding: 30px;
-    }
-
-    .panel p {
-      color: var(--muted);
-      margin: 0 0 16px;
-    }
-
-    .panel p:last-child {
-      margin-bottom: 0;
-    }
-
-    .panel h3 {
-      margin: 0 0 20px;
-      font-size: 1.2rem;
-      color: var(--text);
-    }
-
-    .education-item {
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .education-item:last-child {
-      border-bottom: 0;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .education-item strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.98rem;
-      margin-bottom: 3px;
-    }
-
-    .education-item span {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .skill-card {
-      padding: 26px;
+      border-color: rgba(56,189,248,.55);
+      box-shadow: 0 14px 34px rgba(0,0,0,.25);
     }
 
     .skill-icon {
-      width: 42px;
-      height: 42px;
+      width: 43px;
+      height: 43px;
       display: grid;
       place-items: center;
       border-radius: 11px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(56,189,248,.1);
+      border: 1px solid rgba(56,189,248,.25);
       color: var(--cyan);
       font-size: 1.2rem;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 16px;
     }
 
     .skill-card h3 {
       margin: 0 0 8px;
-      font-size: 1.08rem;
+      font-size: 1.07rem;
     }
 
     .skill-card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: .92rem;
     }
 
-    /* Projects */
+    /* PROJECTS */
+
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0,1fr));
       gap: 24px;
       align-items: stretch;
     }
@@ -515,95 +502,74 @@
     .project-card {
       display: flex;
       flex-direction: column;
-      padding: 28px;
+      padding: 27px;
+      transition: .2s ease;
     }
 
     .project-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .project-type {
       color: var(--green);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: 0.74rem;
+      font-size: .74rem;
       font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
     }
 
     .project-version {
       color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 600;
-      white-space: nowrap;
-      background: rgba(255, 255, 255, 0.04);
+      font-size: .75rem;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 11px;
+      padding: 4px 10px;
+      border-radius: 30px;
     }
 
     .project-card h3 {
-      font-size: 1.38rem;
-      margin: 14px 0 10px;
+      font-size: 1.35rem;
+      margin: 14px 0 8px;
     }
 
     .project-card > p {
       color: var(--muted);
-      margin: 0 0 16px;
-      font-size: 0.96rem;
+      font-size: .94rem;
+      margin: 0 0 15px;
     }
 
     .project-card ul {
       color: var(--muted);
-      padding-left: 18px;
-      margin: 0 0 18px;
-      font-size: 0.93rem;
+      padding-left: 19px;
+      font-size: .91rem;
+      margin-top: 0;
     }
 
     .project-card li {
       margin-bottom: 6px;
     }
 
-    /* Expandable Docs Accordion for AlanScan v3 */
     .project-details {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(8, 17, 31, 0.55);
-      padding: 10px 14px;
+      border-radius: 11px;
+      background: rgba(8,17,31,.5);
     }
 
     .project-details summary {
-      cursor: pointer;
       color: var(--cyan);
       font-weight: 700;
-      font-size: 0.9rem;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .project-details summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .project-details summary::before {
-      content: "▸";
-      font-size: 0.85rem;
-      transition: transform 0.2s ease;
-    }
-
-    .project-details[open] summary::before {
-      transform: rotate(90deg);
+      cursor: pointer;
     }
 
     .project-details p {
-      margin: 10px 0 0;
-      font-size: 0.88rem;
       color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 0;
     }
 
     .tags {
@@ -611,71 +577,73 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-top: auto;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-top: 8px;
     }
 
     .tag {
-      font-size: 0.76rem;
-      font-weight: 600;
       color: #ccebfb;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(56,189,248,.1);
+      border: 1px solid rgba(56,189,248,.22);
+      border-radius: 30px;
       padding: 4px 10px;
-      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 650;
     }
 
     .project-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 750;
+      font-size: .93rem;
     }
 
     .project-note {
-      font-size: 0.82rem;
-      color: var(--muted);
+      font-size: .81rem !important;
       border-top: 1px solid var(--border);
       padding-top: 12px;
-      margin: 14px 0 0;
+      margin-top: 14px !important;
     }
 
-    /* Research */
+    /* RESEARCH */
+
     .research-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0,1fr));
       gap: 24px;
     }
 
     .research-card {
-      padding: 28px;
+      padding: 27px;
+      transition: .2s ease;
     }
 
     .research-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.18rem;
       color: var(--cyan);
+      margin: 0 0 10px;
+      font-size: 1.15rem;
     }
 
     .research-card p {
       color: var(--muted);
       margin: 0;
-      font-size: 0.96rem;
+      font-size: .94rem;
     }
 
-    /* Methodology */
+    /* METHODOLOGY */
+
     .method-list {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0,1fr));
       gap: 20px;
     }
 
     .method-card {
       display: flex;
-      align-items: flex-start;
       gap: 16px;
-      padding: 24px;
+      padding: 23px;
+      transition: .2s ease;
     }
 
     .method-number {
@@ -683,69 +651,68 @@
       height: 38px;
       display: grid;
       place-items: center;
-      border-radius: 11px;
-      color: #05111d;
       background: var(--green);
-      font-weight: 800;
-      font-size: 0.95rem;
+      color: #06101c;
+      font-weight: 900;
+      border-radius: 10px;
     }
 
     .method-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
+      margin: 0 0 5px;
+      font-size: 1.04rem;
     }
 
     .method-card p {
-      margin: 0;
       color: var(--muted);
-      font-size: 0.93rem;
+      margin: 0;
+      font-size: .9rem;
     }
 
     .ethics {
-      margin-top: 26px;
-      padding: 20px 24px;
+      margin-top: 25px;
+      padding: 20px 23px;
       border-left: 4px solid var(--amber);
-      border-radius: 0 14px 14px 0;
-      background: rgba(251, 191, 36, 0.08);
+      border-radius: 0 12px 12px 0;
+      background: rgba(251,191,36,.08);
       color: #fde68a;
-      font-size: 0.95rem;
+      font-size: .93rem;
     }
 
-    /* Contact */
+    /* CONTACT */
+
     .contact-panel {
       text-align: center;
-      padding: 48px 32px;
+      padding: 45px 28px;
       border: 1px solid var(--border);
       border-radius: 24px;
-      background: linear-gradient(145deg, rgba(22, 41, 68, 0.96), rgba(11, 22, 38, 0.98));
+      background: linear-gradient(145deg, #162944, #0b1626);
       box-shadow: var(--shadow);
     }
 
     .contact-panel p {
       max-width: 620px;
-      margin: 0 auto 28px;
+      margin: 0 auto 26px;
       color: var(--muted);
     }
 
     .contact-links {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 12px;
     }
 
     .contact-subnote {
-      margin: 22px auto 0 !important;
-      font-size: 0.85rem;
-      color: var(--muted);
+      margin-top: 22px !important;
+      font-size: .84rem;
     }
 
-    /* Footer */
+    /* FOOTER */
+
     footer {
-      padding: 28px 0;
-      border-top: 1px solid var(--border);
+      padding: 27px 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: .87rem;
     }
 
     .footer-inner {
@@ -756,7 +723,8 @@
       gap: 12px;
     }
 
-    /* Responsive */
+    /* RESPONSIVE */
+
     @media (max-width: 920px) {
       .hero-grid,
       .about-grid {
@@ -764,28 +732,27 @@
       }
 
       .profile-panel {
-        max-width: 540px;
+        max-width: 550px;
       }
 
       .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
       }
     }
 
     @media (max-width: 720px) {
       .container {
-        width: min(100% - 32px, var(--max-width));
+        width: calc(100% - 32px);
       }
 
       .nav-wrap {
         min-height: 68px;
         flex-wrap: wrap;
-        padding: 12px 0;
+        padding: 10px 0;
       }
 
       .menu-toggle {
         display: inline-flex;
-        align-items: center;
       }
 
       .nav-links {
@@ -793,8 +760,8 @@
         width: 100%;
         flex-direction: column;
         align-items: stretch;
-        gap: 4px;
-        padding: 12px 0 8px;
+        gap: 0;
+        padding: 10px 0;
         border-top: 1px solid var(--border);
       }
 
@@ -804,11 +771,11 @@
 
       .nav-links a {
         display: block;
-        padding: 10px 6px;
+        padding: 10px 5px;
       }
 
       .hero {
-        padding: 64px 0 56px;
+        padding: 65px 0 55px;
       }
 
       section.content-section {
@@ -826,26 +793,71 @@
         flex-direction: column;
         text-align: center;
       }
+
+      .contact-panel {
+        padding: 32px 18px;
+      }
+
+      .profile-header {
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .avatar-wrap {
+        width: 75px;
+        height: 75px;
+      }
+
+      .profile-header {
+        gap: 12px;
+      }
+
+      .profile-title h2 {
+        font-size: 1.15rem;
+      }
+
+      .fact {
+        gap: 3px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
       }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
       }
     }
   </style>
 </head>
+
 <body>
+
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
 
   <header>
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Alain Ndaye homepage">ALAIN <span>NDAYE</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+
+      <a class="brand" href="#home" aria-label="Alain NDAYE homepage">
+        ALAIN <span>NDAYE</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation">
+        Menu
+      </button>
+
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="primary-navigation">
           <li><a href="#home">Home</a></li>
@@ -857,246 +869,338 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
     </div>
   </header>
 
   <main id="main">
+
     <!-- HERO -->
+
     <section class="hero" id="home">
       <div class="container hero-grid">
+
         <div>
-          <div class="eyebrow">Cybersecurity · Software Development · Research</div>
-          <h1>Building technology.<br><span>Securing digital systems.</span></h1>
+          <div class="eyebrow">
+            Cybersecurity · Software Development · Research
+          </div>
+
+          <h1>
+            Building technology.<br>
+            <span>Securing digital systems.</span>
+          </h1>
+
           <p class="hero-lead">
-            I am Alain NDAYE, an Information Technology graduate focused on cybersecurity
-            and software development. I enjoy building practical applications, exploring
-            web and network security, and developing tools that help make digital systems safer.
+            I am Alain NDAYE, an Information Technology graduate focused
+            on cybersecurity and software development. I enjoy building
+            practical applications, exploring web and network security,
+            and developing tools that help make digital systems safer.
           </p>
+
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="https://github.com/ndayealain123" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+            <a class="button button-primary" href="#projects">
+              Explore my projects →
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="https://github.com/ndayealain123"
+              target="_blank"
+              rel="noopener noreferrer">
+              Visit GitHub ↗
+            </a>
           </div>
         </div>
 
+        <!-- PROFESSIONAL PROFILE -->
+
         <aside class="profile-panel" aria-label="Professional profile">
+
           <div class="profile-header">
+
             <div class="avatar-wrap">
               <div class="avatar-inner">
-                <!--
-                  TO USE YOUR REAL PHOTO:
-                  1. Upload your photo to your GitHub repo (e.g. alainndaye/images/alain.jpg)
-                  2. Uncomment the <img> tag below and set src="images/alain.jpg" (matching exact folder & filename)
-                -->
-                <!-- <img src="images/alain.jpg" alt="Alain NDAYE" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"> -->
 
-                <!-- Built-in Professional Executive Avatar (Always renders cleanly with zero broken image issues) -->
-                <svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="Alain Ndaye professional avatar">
-                  <defs>
-                    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#0f2542"/>
-                      <stop offset="100%" stop-color="#071120"/>
-                    </linearGradient>
-                    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#1e3a5f"/>
-                      <stop offset="100%" stop-color="#0f213a"/>
-                    </linearGradient>
-                    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#38bdf8"/>
-                      <stop offset="100%" stop-color="#4ade80"/>
-                    </linearGradient>
-                  </defs>
-                  <rect width="120" height="120" fill="url(#bgGrad)"/>
-                  <!-- Subtle cyber grid ring -->
-                  <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="1" stroke-dasharray="4 3"/>
-                  <!-- Shoulders / Suit -->
-                  <path d="M22 118 C24 92, 40 84, 60 84 C80 84, 96 92, 98 118 Z" fill="url(#suitGrad)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/>
-                  <!-- Shirt Collar & Tie -->
-                  <polygon points="52,84 60,104 68,84" fill="#e8f0fa"/>
-                  <polygon points="58,88 62,88 61,106 59,106" fill="url(#accentGrad)"/>
-                  <!-- Neck -->
-                  <rect x="53" y="70" width="14" height="16" rx="6" fill="#6b442a"/>
-                  <!-- Head -->
-                  <ellipse cx="60" cy="52" rx="18" ry="22" fill="#7c5032"/>
-                  <!-- Hair -->
-                  <path d="M42 48 C42 32, 78 32, 78 48 C78 38, 70 34, 60 34 C50 34, 42 38, 42 48 Z" fill="#131924"/>
-                  <!-- Monogram Badge Bottom Right -->
-                  <circle cx="92" cy="92" r="14" fill="#08111f" stroke="url(#accentGrad)" stroke-width="1.5"/>
-                  <text x="92" y="96" text-anchor="middle" fill="#eef5fc" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">AN</text>
-                </svg>
+                <!-- PHOTO: Alainprof.jpg must be in the repository root -->
+
+                <img
+                  src="./Alainprof.jpg"
+                  alt="Photo of Alain NDAYE"
+                  onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+
+                <span class="fallback" hidden>AN</span>
+
               </div>
             </div>
+
             <div class="profile-title">
               <h2>Alain NDAYE</h2>
-              <p>Cybersecurity &amp; Software Dev</p>
+              <p>Cybersecurity &amp; Software Development</p>
             </div>
+
           </div>
 
           <div class="profile-facts">
+
             <div class="fact">
               <strong>Education</strong>
               <span>MSc Information Technology</span>
             </div>
+
             <div class="fact">
               <strong>Interests</strong>
               <span>Application Security · Secure Software</span>
             </div>
+
             <div class="fact">
               <strong>Based in</strong>
               <span>Burundi</span>
             </div>
+
           </div>
+
         </aside>
+
       </div>
     </section>
 
     <!-- ABOUT -->
+
     <section class="content-section" id="about">
       <div class="container">
+
         <div class="section-heading">
           <div class="section-kicker">About me</div>
-          <h2 class="section-title">A practical, security-minded IT professional</h2>
-          <p>Combining software development experience with hands-on cybersecurity learning and academic interests.</p>
+
+          <h2 class="section-title">
+            A practical, security-minded IT professional
+          </h2>
+
+          <p>
+            Combining computer science, information technology,
+            technical problem-solving and hands-on cybersecurity learning.
+          </p>
         </div>
+
         <div class="about-grid">
+
           <div class="panel">
             <p>
-              My background combines computer science, information technology, technical
-              problem-solving, and customer-facing experience. I am particularly interested
-              in web application security, vulnerability assessment, secure application
-              development, and the use of intelligent techniques to support security analysis.
+              My background combines computer science, information
+              technology, technical problem-solving, and customer-facing
+              experience. I am particularly interested in web application
+              security, vulnerability assessment, secure application
+              development, and the use of intelligent techniques to
+              support security analysis.
             </p>
+
             <p>
-              Through personal and academic projects, I have explored vulnerability scanning,
-              web application development, database-backed systems, and security testing in
-              controlled environments. I value clear evidence, responsible testing, and
-              practical remediation.
+              Through personal and academic projects, I have explored
+              vulnerability scanning, web application development,
+              database-backed systems, and security testing in controlled
+              environments. I value clear evidence, responsible testing,
+              and practical remediation.
             </p>
           </div>
+
           <div class="panel">
             <h3>Education</h3>
+
             <div class="education-item">
               <strong>Master of Science (Information Technology)</strong>
-              <span>The Maharaja Sayajirao University of Baroda, India</span>
+              <span>
+                The Maharaja Sayajirao University of Baroda, India
+              </span>
             </div>
+
             <div class="education-item">
               <strong>Bachelor's Degree in Computer Science</strong>
-              <span>Summit International Institute, Burundi</span>
+              <span>
+                Summit International Institute, Burundi
+              </span>
             </div>
+
             <div class="education-item">
               <strong>High School Diploma in Information Technology</strong>
-              <span>Ecole Secondaire Technique de Rumonge, Burundi</span>
+              <span>
+                Ecole Secondaire Technique de Rumonge, Burundi
+              </span>
             </div>
+
           </div>
+
         </div>
       </div>
     </section>
 
     <!-- SKILLS -->
+
     <section class="content-section" id="skills">
       <div class="container">
+
         <div class="section-heading">
           <div class="section-kicker">Technical capabilities</div>
-          <h2 class="section-title">Skills &amp; technologies</h2>
-          <p>Tools and technologies reflected in my projects and practical learning.</p>
+          <h2 class="section-title">Skills &amp; Technologies</h2>
+          <p>
+            Tools and technologies reflected in my projects
+            and practical learning.
+          </p>
         </div>
+
         <div class="skills-grid">
+
           <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">⌁</div>
+            <div class="skill-icon">⌁</div>
             <h3>Web &amp; Application Security</h3>
-            <p>Vulnerability assessment, SQL injection, XSS, IDOR, authentication testing, API security, and security validation.</p>
+            <p>
+              Vulnerability assessment, SQL injection, XSS, IDOR,
+              authentication testing, API security and security validation.
+            </p>
           </article>
+
           <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">⌘</div>
+            <div class="skill-icon">⌘</div>
             <h3>Security Tools</h3>
-            <p>Burp Suite, OWASP ZAP, Nmap, Nuclei, Wireshark, FFUF, Gobuster, and browser developer tools.</p>
+            <p>
+              Burp Suite, OWASP ZAP, Nmap, Nuclei, Wireshark,
+              FFUF, Gobuster and browser developer tools.
+            </p>
           </article>
+
           <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">{ }</div>
+            <div class="skill-icon">{ }</div>
             <h3>Programming</h3>
-            <p>Python, Java, JavaScript, HTML5, and CSS3.</p>
+            <p>
+              Python, Java, JavaScript, HTML5 and CSS3.
+            </p>
           </article>
+
           <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">▤</div>
+            <div class="skill-icon">▤</div>
             <h3>Web Development</h3>
-            <p>Django, JSP, JDBC, and full-stack application concepts.</p>
+            <p>
+              Django, JSP, JDBC and full-stack application concepts.
+            </p>
           </article>
+
           <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">◈</div>
+            <div class="skill-icon">◈</div>
             <h3>Databases &amp; APIs</h3>
-            <p>MySQL, SQLite, PostgreSQL concepts, REST APIs, and database-backed application workflows.</p>
+            <p>
+              MySQL, SQLite, PostgreSQL concepts, REST APIs
+              and database-backed application workflows.
+            </p>
           </article>
+
           <article class="skill-card">
-            <div class="skill-icon" aria-hidden="true">⚙</div>
+            <div class="skill-icon">⚙</div>
             <h3>Systems &amp; Environments</h3>
-            <p>Linux, Windows, Docker-based labs, HTTP/HTTPS, and intentionally vulnerable testing environments.</p>
+            <p>
+              Linux, Windows, Docker-based labs, HTTP/HTTPS
+              and intentionally vulnerable testing environments.
+            </p>
           </article>
+
         </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
+
     <section class="content-section" id="projects">
       <div class="container">
+
         <div class="section-heading">
           <div class="section-kicker">Selected work</div>
           <h2 class="section-title">Projects</h2>
-          <p>A selection of cybersecurity and software development projects. Open each repository for its source code and project documentation.</p>
+          <p>
+            A selection of cybersecurity and software development projects.
+            Explore the repositories for source code and documentation.
+          </p>
         </div>
+
         <div class="projects-grid">
-          <!-- Project 1: AlanScan -->
+
+          <!-- ALANSCAN -->
+
           <article class="project-card">
+
             <div class="project-top">
               <span class="project-type">Cybersecurity tool</span>
               <span class="project-version">v4.0.0</span>
             </div>
+
             <h3>AlanScan</h3>
+
             <p>
-              A modular vulnerability-scanning project evolving toward an AI-assisted,
-              multi-agent security assessment system for web applications, APIs, and network hosts.
+              A modular vulnerability-scanning project evolving toward
+              an AI-assisted, multi-agent security assessment system
+              for web applications, APIs and network hosts.
             </p>
+
             <ul>
-              <li>Web, API, and network security assessment capabilities.</li>
-              <li>Vulnerability detection, evidence validation, and risk prioritisation.</li>
-              <li>Threat-intelligence integrations and optional AI analysis described in the v4 project overview.</li>
-              <li>Human approval for critical actions and reporting in HTML, PDF, and JSON.</li>
+              <li>Web, API and network security assessment capabilities.</li>
+              <li>Vulnerability detection and evidence validation.</li>
+              <li>Risk prioritisation and optional AI analysis.</li>
+              <li>Reporting in HTML, PDF and JSON.</li>
             </ul>
+
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">Cybersecurity</span>
               <span class="tag">AI-assisted</span>
               <span class="tag">Vulnerability Assessment</span>
             </div>
-            <a class="project-link" href="https://github.com/ndayealain123/AlanScan" target="_blank" rel="noopener noreferrer">View AlanScan on GitHub ↗</a>
-            <p class="project-note">Use only on systems you own or are explicitly authorised to assess. Capabilities should be understood from the repository's current release and documentation.</p>
+
+            <a
+              class="project-link"
+              href="https://github.com/ndayealain123/AlanScan"
+              target="_blank"
+              rel="noopener noreferrer">
+              View AlanScan on GitHub ↗
+            </a>
+
+            <p class="project-note">
+              Use only on systems you own or are explicitly authorised to assess.
+            </p>
+
           </article>
 
-          <!-- Project 2: AlanScan v3 -->
+          <!-- ALANSCAN V3 -->
+
           <article class="project-card">
+
             <div class="project-top">
               <span class="project-type">Cybersecurity tool</span>
               <span class="project-version">v3.1.0</span>
             </div>
+
             <h3>AlanScan v3</h3>
+
             <p>
-              A hybrid, modular vulnerability scanner for web applications and network hosts.
-              It combines deterministic detection modules, evidence validation, CVSS v3.1 scoring,
-              optional AI-assisted narrative analysis, and multi-format reporting (HTML dashboard,
-              print-ready PDF, JSON) for authorised security assessments and coursework.
+              A hybrid, modular vulnerability scanner for web applications
+              and network hosts. It combines deterministic detection
+              modules, evidence validation, CVSS v3.1 scoring,
+              optional AI-assisted analysis and multi-format reporting.
             </p>
+
             <ul>
-              <li>Web, API, authentication, and access-control checks, plus network scanning.</li>
-              <li>New in v3.1.0: Open Redirect, HTTP Method Tampering, and Security Headers Plus modules.</li>
-              <li>Evidence validation, CVSS v3.1 scoring, and vulnerability chaining.</li>
-              <li>Interactive HTML, PDF, and JSON reports with optional AI narrative.</li>
+              <li>Web, API, authentication and access-control checks.</li>
+              <li>Open Redirect and HTTP Method Tampering modules.</li>
+              <li>Evidence validation and CVSS v3.1 scoring.</li>
+              <li>HTML, PDF and JSON reports.</li>
             </ul>
+
             <details class="project-details">
               <summary>Full v3.1.0 documentation</summary>
               <p>
-                Built with a modular plugin pipeline supporting configurable scan profiles,
-                safe verification checks, CVSS v3.1 vector generation, and structured JSON/HTML/PDF
-                exports. Designed strictly for authorised labs, CTFs, and permitted security audits.
+                Built with a modular plugin pipeline supporting
+                configurable scan profiles, safe verification checks,
+                CVSS v3.1 vector generation and structured JSON,
+                HTML and PDF exports.
               </p>
             </details>
+
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">Cybersecurity</span>
@@ -1104,27 +1208,44 @@
               <span class="tag">AI-assisted</span>
               <span class="tag">Reporting</span>
             </div>
-            <a class="project-link" href="https://github.com/ndayealain123/AlanScan" target="_blank" rel="noopener noreferrer">View AlanScan v3.1.0 on GitHub ↗</a>
-            <p class="project-note">Use only on systems you own or are explicitly authorised to assess.</p>
+
+            <a
+              class="project-link"
+              href="https://github.com/ndayealain123/AlanScan"
+              target="_blank"
+              rel="noopener noreferrer">
+              View AlanScan v3 on GitHub ↗
+            </a>
+
+            <p class="project-note">
+              Use only on systems you own or are explicitly authorised to assess.
+            </p>
+
           </article>
 
-          <!-- Project 3: Alanresto -->
+          <!-- ALANRESTO -->
+
           <article class="project-card">
+
             <div class="project-top">
               <span class="project-type">Web application</span>
               <span class="project-version">Bachelor's project · 2022</span>
             </div>
+
             <h3>Alanresto</h3>
+
             <p>
-              An online restaurant management system built to support restaurant operations
-              and customer ordering workflows.
+              An online restaurant management system built to support
+              restaurant operations and customer ordering workflows.
             </p>
+
             <ul>
-              <li>Dynamic menu listings with dish categories and image uploads.</li>
+              <li>Dynamic menu listings and dish categories.</li>
+              <li>Image uploads.</li>
               <li>Customer ordering workflow.</li>
               <li>Restaurant management dashboard.</li>
-              <li>Django backend with SQLite and PostgreSQL support described in the README.</li>
             </ul>
+
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">Django</span>
@@ -1133,161 +1254,321 @@
               <span class="tag">JavaScript</span>
               <span class="tag">SQLite</span>
             </div>
-            <a class="project-link" href="https://github.com/ndayealain123/Alanresto" target="_blank" rel="noopener noreferrer">View Alanresto on GitHub ↗</a>
+
+            <a
+              class="project-link"
+              href="https://github.com/ndayealain123/Alanresto"
+              target="_blank"
+              rel="noopener noreferrer">
+              View Alanresto on GitHub ↗
+            </a>
+
           </article>
 
-          <!-- Project 4: FoodClick -->
+          <!-- FOODCLICK -->
+
           <article class="project-card">
+
             <div class="project-top">
               <span class="project-type">Java web application</span>
               <span class="project-version">Academic project</span>
             </div>
+
             <h3>FoodClick</h3>
+
             <p>
-              A Java web application for browsing food menus and placing customer orders.
-              The project includes user authentication and database connectivity.
+              A Java web application for browsing food menus
+              and placing customer orders. The project includes
+              user authentication and database connectivity.
             </p>
+
             <ul>
-              <li>Customer registration, login, and logout.</li>
+              <li>Customer registration, login and logout.</li>
               <li>Menu selection and food ordering.</li>
               <li>JSP pages connected to MySQL using JDBC.</li>
             </ul>
+
             <div class="tags">
               <span class="tag">Java</span>
               <span class="tag">JSP</span>
               <span class="tag">JDBC</span>
               <span class="tag">MySQL</span>
             </div>
-            <a class="project-link" href="https://github.com/ndayealain123/FoodClick" target="_blank" rel="noopener noreferrer">View FoodClick on GitHub ↗</a>
+
+            <a
+              class="project-link"
+              href="https://github.com/ndayealain123/FoodClick"
+              target="_blank"
+              rel="noopener noreferrer">
+              View FoodClick on GitHub ↗
+            </a>
+
           </article>
 
-          <!-- Project 5: Additional Projects -->
-          <article class="project-card" style="grid-column: 1 / -1;">
+          <!-- ADDITIONAL PROJECTS -->
+
+          <article class="project-card" style="grid-column:1/-1">
+
             <div class="project-top">
               <span class="project-type">More work</span>
               <span class="project-version">GitHub</span>
             </div>
-            <h3>Additional projects &amp; experiments</h3>
+
+            <h3>Additional Projects &amp; Experiments</h3>
+
             <p>
-              Explore my GitHub profile for other repositories, source-code experiments,
-              learning exercises, and future project updates.
+              Explore my GitHub profile for other repositories,
+              source-code experiments, learning exercises
+              and future project updates.
             </p>
+
             <div class="tags">
               <span class="tag">Software Development</span>
               <span class="tag">Research</span>
               <span class="tag">Learning</span>
             </div>
-            <a class="project-link" href="https://github.com/ndayealain123" target="_blank" rel="noopener noreferrer">Explore all repositories ↗</a>
+
+            <a
+              class="project-link"
+              href="https://github.com/ndayealain123"
+              target="_blank"
+              rel="noopener noreferrer">
+              Explore all repositories ↗
+            </a>
+
           </article>
+
         </div>
       </div>
     </section>
 
     <!-- RESEARCH -->
+
     <section class="content-section" id="research">
       <div class="container">
+
         <div class="section-heading">
           <div class="section-kicker">Academic interests</div>
-          <h2 class="section-title">Research interests</h2>
-          <p>Areas I am interested in exploring through further study and research.</p>
+          <h2 class="section-title">Research Interests</h2>
+          <p>
+            Areas I am interested in exploring through further study and research.
+          </p>
         </div>
+
         <div class="research-grid">
+
           <article class="research-card">
             <h3>Intelligent Web Application Security</h3>
-            <p>Exploring lightweight machine-learning approaches for real-time SQL injection detection and prevention in web application firewalls, particularly for SME-oriented environments.</p>
+            <p>
+              Exploring lightweight machine-learning approaches
+              for real-time SQL injection detection and prevention
+              in web application firewalls, particularly for
+              SME-oriented environments.
+            </p>
           </article>
+
           <article class="research-card">
             <h3>Secure Software &amp; Advanced Security Systems</h3>
-            <p>Interested in vulnerability detection, evidence-based security assessment, practical mitigation, and the design of dependable digital systems.</p>
+            <p>
+              Interested in vulnerability detection, evidence-based
+              security assessment, practical mitigation and the design
+              of dependable digital systems.
+            </p>
           </article>
+
         </div>
       </div>
     </section>
 
     <!-- METHODOLOGY -->
+
     <section class="content-section" id="methodology">
       <div class="container">
+
         <div class="section-heading">
           <div class="section-kicker">Responsible security testing</div>
-          <h2 class="section-title">Assessment methodology</h2>
-          <p>A structured workflow for authorised security assessments, informed by practical testing and established security guidance.</p>
+          <h2 class="section-title">Assessment Methodology</h2>
+          <p>
+            A structured workflow for authorised security assessments,
+            informed by practical testing and established security guidance.
+          </p>
         </div>
+
         <div class="method-list">
+
           <article class="method-card">
             <div class="method-number">1</div>
             <div>
-              <h3>Scope &amp; authorisation</h3>
-              <p>Confirm written permission, assessment boundaries, objectives, and testing constraints before any activity.</p>
+              <h3>Scope &amp; Authorisation</h3>
+              <p>
+                Confirm written permission, assessment boundaries,
+                objectives and testing constraints.
+              </p>
             </div>
           </article>
+
           <article class="method-card">
             <div class="method-number">2</div>
             <div>
-              <h3>Reconnaissance &amp; mapping</h3>
-              <p>Map the authorised application, identify reachable endpoints, and understand its visible technologies and attack surface.</p>
+              <h3>Reconnaissance &amp; Mapping</h3>
+              <p>
+                Map the authorised application, identify reachable
+                endpoints and understand its attack surface.
+              </p>
             </div>
           </article>
+
           <article class="method-card">
             <div class="method-number">3</div>
             <div>
-              <h3>Security testing</h3>
-              <p>Perform controlled checks for relevant web, API, authentication, and configuration weaknesses.</p>
+              <h3>Security Testing</h3>
+              <p>
+                Perform controlled checks for relevant web, API,
+                authentication and configuration weaknesses.
+              </p>
             </div>
           </article>
+
           <article class="method-card">
             <div class="method-number">4</div>
             <div>
-              <h3>Evidence validation</h3>
-              <p>Manually review results, capture reproducible evidence, and reduce false positives before reporting.</p>
+              <h3>Evidence Validation</h3>
+              <p>
+                Manually review results, capture reproducible evidence
+                and reduce false positives.
+              </p>
             </div>
           </article>
+
           <article class="method-card">
             <div class="method-number">5</div>
             <div>
-              <h3>Risk &amp; impact analysis</h3>
-              <p>Assess severity and explain realistic technical and business impact without overstating findings.</p>
+              <h3>Risk &amp; Impact Analysis</h3>
+              <p>
+                Assess severity and explain realistic technical
+                and business impact.
+              </p>
             </div>
           </article>
+
           <article class="method-card">
             <div class="method-number">6</div>
             <div>
-              <h3>Reporting &amp; remediation</h3>
-              <p>Provide clear findings, reproduction steps, prioritised recommendations, and retesting guidance.</p>
+              <h3>Reporting &amp; Remediation</h3>
+              <p>
+                Provide clear findings, reproduction steps,
+                prioritised recommendations and retesting guidance.
+              </p>
             </div>
           </article>
+
         </div>
+
         <div class="ethics">
-          <strong>Ethical commitment:</strong> Security testing must be limited to systems you own or systems for which you have explicit authorisation. Automated tools support assessment; they do not replace expert review.
+          <strong>Ethical commitment:</strong>
+          Security testing must be limited to systems you own
+          or systems for which you have explicit authorisation.
+          Automated tools support assessment; they do not replace
+          expert review.
         </div>
+
       </div>
     </section>
 
     <!-- CONTACT -->
+
     <section class="content-section" id="contact">
       <div class="container">
+
         <div class="contact-panel">
+
           <div class="section-kicker">Get in touch</div>
-          <h2 class="section-title">Let's connect and build something meaningful.</h2>
-          <p>I'm open to professional connections, software development collaboration, cybersecurity learning opportunities, and academic discussions.</p>
+
+          <h2 class="section-title">
+            Let's connect and build something meaningful.
+          </h2>
+
+          <p>
+            I'm open to professional connections, software development
+            collaboration, cybersecurity learning opportunities
+            and academic discussions.
+          </p>
+
           <div class="contact-links">
-            <a class="button button-primary" href="mailto:alainndaye2013@gmail.com">Email: alainndaye2013@gmail.com</a>
-            <a class="button button-secondary" href="https://wa.me/25771152681" target="_blank" rel="noopener noreferrer">WhatsApp: +257 71152681</a>
-            <a class="button button-secondary" href="tel:+25771152681">Call: +257 71152681</a>
-            <a class="button button-secondary" href="tel:+25769068207">Call: +257 69068207</a>
-            <a class="button button-secondary" href="https://github.com/ndayealain123" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+
+            <a
+              class="button button-primary"
+              href="mailto:alainndaye2013@gmail.com">
+              Email Me
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="https://wa.me/25771152681"
+              target="_blank"
+              rel="noopener noreferrer">
+              WhatsApp: +257 71152681
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="tel:+25771152681">
+              Call: +257 71152681
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="tel:+25769068207">
+              Call: +257 69068207
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="https://github.com/ndayealain123"
+              target="_blank"
+              rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+
           </div>
-          <p class="contact-subnote">You can email me, contact me on WhatsApp, or call either of the numbers listed above.</p>
+
+          <p class="contact-subnote">
+            Email me, contact me on WhatsApp or call either
+            of the numbers listed above.
+          </p>
+
         </div>
       </div>
     </section>
+
   </main>
+
+  <!-- FOOTER -->
 
   <footer>
     <div class="container footer-inner">
-      <span>© <span id="year">2026</span> Alain NDAYE All rights reserved.</span>
-      <span>Designed with HTML &amp; CSS · <a href="https://github.com/ndayealain123" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="#home">Back to top ↑</a></span>
+
+      <span>
+        © <span id="year">2026</span> Alain NDAYE
+        All rights reserved.
+      </span>
+
+      <span>
+        Designed with HTML &amp; CSS ·
+        <a
+          href="https://github.com/ndayealain123"
+          target="_blank"
+          rel="noopener noreferrer">
+          GitHub
+        </a>
+        ·
+        <a href="#home">Back to top ↑</a>
+      </span>
+
     </div>
   </footer>
+
+  <!-- JAVASCRIPT -->
 
   <script>
     const menuButton = document.querySelector(".menu-toggle");
@@ -1295,17 +1576,27 @@
 
     menuButton.addEventListener("click", () => {
       const isOpen = navigation.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
     });
 
     navigation.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navigation.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
       });
     });
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>
